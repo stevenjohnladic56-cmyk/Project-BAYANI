@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153d38">
+<meta name="description" content="BAYANI is an independent, offline-capable household disaster preparedness toolkit for the Philippines.">
+<title>BAYANI — Household preparedness</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script src="./content.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home" aria-label="BAYANI"><img src="./assets/icon-192.png" alt="" width="44" height="44"><span>BAYANI<small data-i18n="tagline">Household preparedness</small></span></a>
+  <button class="language" id="language" type="button" aria-label="Change language">Filipino</button>
+</header>
+<main id="main" tabindex="-1">
+  <div class="connection" id="connection" role="status"></div>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow" data-i18n="heroLabel">Be ready before it happens</p>
+      <h1 data-i18n="heroTitle">A plan for every home.</h1>
+      <p data-i18n="heroBody">Prepare your household, save essentials, and keep a practical plan close—even when the internet goes down.</p>
+      <a class="primary" href="#checklist" data-i18n="start">Prepare my go bag</a>
+    </div>
+    <div class="hero-orbit" aria-hidden="true"><div class="orbit inner"></div><div class="orbit outer"></div><span>+</span></div>
+  </section>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#checklist" data-i18n="navBag">Go bag</a><a href="#plan" data-i18n="navPlan">Family plan</a><a href="#guides" data-i18n="navGuides">Safety guides</a><a href="#contacts" data-i18n="navContacts">Contacts</a>
+  </nav>
+  <aside class="alert">
+    <div><strong data-i18n="emergency">Immediate emergency?</strong><p data-i18n="emergencyBody">Call 911 for emergency response in the Philippines. BAYANI does not dispatch help.</p></div>
+    <a href="tel:911" class="call" data-i18n="call">Call 911</a>
+  </aside>
+  <section id="checklist" class="section">
+    <div class="section-head"><div><h2 data-i18n="bagTitle">Your go bag</h2><p data-i18n="bagIntro">Check your supplies. Adapt the list to your household and replace expired items.</p></div><span id="count" class="count" aria-live="polite"></span></div>
+    <progress id="progress" max="10" value="0" aria-label="Go bag checklist progress"></progress>
+    <div class="check-grid" id="items"></div>
+    <button class="subtle" id="reset" type="button" data-i18n="reset">Reset checklist</button>
+    <p class="note" data-i18n="bagNote">This is a preparation checklist, not a guarantee of readiness or a complete list for every household.</p>
+  </section>
+  <section id="plan" class="section">
+    <div class="section-head"><div><h2 data-i18n="planTitle">Family emergency plan</h2><p data-i18n="planIntro">Agree on meeting places and trusted contacts before an emergency.</p></div></div>
+    <div class="plan-grid">
+      <form id="planForm">
+        <label for="meeting" data-i18n="meeting">Meeting place agreed with household</label><input id="meeting" maxlength="160" autocomplete="off">
+        <label for="center" data-i18n="center">Official evacuation center (confirm with your barangay)</label><input id="center" maxlength="160" autocomplete="off">
+        <label for="route" data-i18n="route">Planned route / backup route</label><textarea id="route" maxlength="500" rows="3"></textarea>
+        <label for="contact" data-i18n="contact">Trusted contact name or number</label><input id="contact" maxlength="160" autocomplete="off">
+        <label for="needs" data-i18n="needs">Household needs / pet arrangements</label><textarea id="needs" maxlength="500" rows="3"></textarea>
+        <div class="action-row"><button class="primary" type="submit" data-i18n="save">Save on this device</button><button class="secondary" id="export" type="button" data-i18n="export">Export plan</button></div>
+        <button class="subtle" id="clearPlan" type="button" data-i18n="clearPlan">Clear saved plan</button>
+        <p id="planStatus" class="note" role="status"></p>
+      </form>
+      <aside class="privacy"><h3 data-i18n="privateTitle">Your plan stays here</h3><p data-i18n="privateBody">No account or server. Information is stored in this browser, not encrypted. Avoid sensitive details on shared devices, keep a paper backup, and update your plan with your household. Follow official evacuation instructions over any saved plan.</p></aside>
+    </div>
+  </section>
+  <section id="guides" class="section">
+    <h2 data-i18n="guideTitle">Learn before an emergency</h2><p data-i18n="guideIntro">Short preparedness reminders adapted from official Philippine government resources. Check official warnings for your situation.</p>
+    <div class="guide-grid" id="guideList"></div>
+  </section>
+  <section id="contacts" class="section">
+    <h2 data-i18n="contactTitle">Official resources</h2>
+    <p data-i18n="contactIntro">Verify local contacts with your barangay or local disaster risk reduction and management office (DRRMO).</p>
+    <div class="resource-grid" id="resources"></div>
+    <p class="note" data-i18n="sourceDate">Source links reviewed on 29 December 2026. External links require an internet connection. This independent project is not a government service.</p>
+  </section>
+  <section class="section secondary-section"><h2 data-i18n="offlineTitle">Offline access</h2><p data-i18n="offlineBody">Open this app online first and wait for the offline-ready message. After that the saved app may work without internet, unless your browser clears its cache. Calls and official updates need their own network access.</p><p id="offlineStatus" role="status" class="note"></p></section>
+</main>
+<footer><strong>BAYANI</strong><span data-i18n="footer">Independent open-source prototype • v0.1.0</span><a href="https://github.com/stevenjohnladic56-cmyk/Project-BAYANI" data-i18n="repository">Source repository</a></footer>
+</body>
+</html>
